@@ -247,7 +247,7 @@ export default function Home({ onOpenForm }) {
           <a href="/" className="d-flex align-items-center">
             <img
               src={Logo}
-              alt="Logo"
+              alt="Encanto Logo"
               className="img-fluid drop-shadow"
               style={{ width: "120px" }}
             />
@@ -274,41 +274,47 @@ export default function Home({ onOpenForm }) {
             ))}
           </ul>
 
-          {/* Desktop Enquire Button */}
+          {/* Desktop Enquire Button - Only on large screens */}
           <button
-            className="btn btn-main px-4 py-2 d-none d-lg-block drop-shadow"
+            className="btn btn-main px-5 py-2 d-none d-lg-block drop-shadow fw-bold"
             onClick={onOpenForm}
           >
             Enquire Now
           </button>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile Hamburger - Always visible on < lg screens */}
           <button
-            className="btn text-white fs-3 d-lg-none drop-shadow"
+            className="btn text-white fs-1 d-lg-none drop-shadow border-0 bg-transparent p-0"
             type="button"
             data-bs-toggle="offcanvas"
             data-bs-target="#mobileMenu"
+            aria-controls="mobileMenu"
+            style={{ filter: "drop-shadow(2px 2px 4px rgba(0,0,0,0.8))" }}
           >
             <i className="bi bi-list"></i>
           </button>
         </nav>
 
-        {/* Mobile Offcanvas */}
+        {/* Mobile Offcanvas Menu */}
         <div
-          className="offcanvas offcanvas-end d-lg-none"
+          className="offcanvas offcanvas-end bg-black text-white"
           tabIndex="-1"
           id="mobileMenu"
+          aria-labelledby="mobileMenuLabel"
         >
-          <div className="offcanvas-header">
-            <h5 className="m-0">Menu</h5>
+          <div className="offcanvas-header border-bottom border-secondary">
+            <h5 className="m-0" id="mobileMenuLabel">
+              Menu
+            </h5>
             <button
               type="button"
-              className="btn-close"
+              className="btn-close btn-close-white"
               data-bs-dismiss="offcanvas"
+              aria-label="Close"
             ></button>
           </div>
-          <div className="offcanvas-body">
-            <ul className="list-unstyled">
+          <div className="offcanvas-body pt-4">
+            <ul className="list-unstyled mb-5">
               {[
                 "Home",
                 "About",
@@ -317,23 +323,24 @@ export default function Home({ onOpenForm }) {
                 "Gallery",
                 "Contact",
               ].map((item) => (
-                <li key={item}>
+                <li key={item} className="mb-2">
                   <a
                     href={`#${item.toLowerCase().replace(" ", "")}`}
                     data-bs-dismiss="offcanvas"
-                    className="d-block py-2 text-dark"
+                    className="d-block py-3 text-white text-decoration-none fs-5 fw-medium hover-text-main transition-all"
                   >
                     {item}
                   </a>
                 </li>
               ))}
             </ul>
+
             <button
-              className="btn btn-primary w-100 mt-3"
+              className="btn btn-main w-100 py-3 fw-bold text-uppercase"
               onClick={onOpenForm}
               data-bs-dismiss="offcanvas"
             >
-              Book Now
+              Enquire Now
             </button>
           </div>
         </div>
@@ -363,39 +370,68 @@ export default function Home({ onOpenForm }) {
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="row align-items-center">
             <div className="col-lg-6 text-white">
-              <h1 className="display-2 fw-bold mb-4 drop-shadow-text text-main">
-                LIVE THE HIGH
-              </h1>
-              <p className="lead mb-4 drop-shadow-text">
-                Bold lines. Sharp edges. Unmistakably iconic — Encanto at the
-                city's power corridor.
-              </p>
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <h1 className="display-2 fw-bold mb-4 drop-shadow-text text-main">
+                  LIVE THE HIGH
+                </h1>
+                <p className="lead mb-4 drop-shadow-text">
+                  Bold lines. Sharp edges. Unmistakably iconic — Encanto at the
+                  city's power corridor.
+                </p>
 
-              <div className="mt-5">
-                <button
-                  className="btn btn-outline-light me-3 px-4 py-2 drop-shadow"
-                  onClick={onOpenForm}
-                >
-                  <i className="fa fa-envelope text-main me-2"></i>Enquire
-                </button>
-                <a className="btn btn-main px-4 py-2" href="#floorplans">
-                  View Floorplans
-                </a>
-              </div>
+                <div className="mt-5">
+                  <button
+                    className="btn btn-outline-light me-3 px-4 py-2 drop-shadow"
+                    onClick={onOpenForm}
+                  >
+                    <i className="fa fa-envelope text-main me-2"></i>Enquire
+                  </button>
+                  <a className="btn btn-main px-4 py-2" href="#floorplans">
+                    View Floorplans
+                  </a>
+                </div>
+              </motion.div>
             </div>
 
-            <div className="col-lg-6 d-none d-md-block">
-              <div className="card bg-dark bg-opacity-75 border-0 text-white p-4 rounded-4">
-                <h5 className="mb-3">Clubhouse & Amenities</h5>
-                <p className="small">
-                  Clubhouse is a vertical, biophilic experience in leisure —
-                  designed outside in, experienced inside out.
-                </p>
+            <div className="col-lg-6 d-none d-lg-block">
+              <motion.div
+                className="bg-dark bg-opacity-75 p-5 rounded-4 shadow-lg"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <h4 className="fw-bold text-white mb-3">Enquire Now</h4>
+
                 <Form
-                  type="embedded"
-                  onSuccess={() => alert("Thank you! We'll contact you soon.")}
+                  type="full"
+                  onSuccess={() => {
+                    alert(
+                      "Thank you! Your enquiry has been submitted. We'll contact you soon."
+                    );
+                  }}
                 />
-              </div>
+
+                <hr className="border-secondary opacity-25 my-4" />
+
+                <div className="text-center">
+                  <p className="text-white-50 mb-2">
+                    Speak to our sales team directly:
+                  </p>
+                  <h5 className="text-white fw-bold">
+                    <i className="fa fa-phone me-3 text-main"></i>
+                    <a
+                      href="tel:+919652389333"
+                      className="text-white text-decoration-none hover-underline"
+                    >
+                      +91 96523 89333
+                    </a>
+                  </h5>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -414,6 +450,49 @@ export default function Home({ onOpenForm }) {
 
       {/* Main Content */}
       <main className="bg-black">
+        {/* Small Contact */}
+
+        <div className="container-fluid d-lg-none d-block mt-4">
+          <div className="row justify-content-center">
+            <div className="col-md-8 col-12">
+              <motion.div
+                className="bg-dark bg-opacity-75 p-5 rounded-4 shadow-lg"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <h4 className="fw-bold text-white mb-3">Enquire Now</h4>
+
+                <Form
+                  type="full"
+                  onSuccess={() => {
+                    alert(
+                      "Thank you! Your enquiry has been submitted. We'll contact you soon."
+                    );
+                  }}
+                />
+
+                <hr className="border-secondary opacity-25 my-4" />
+
+                <div className="text-center">
+                  <p className="text-white-50 mb-2">
+                    Speak to our sales team directly:
+                  </p>
+                  <h5 className="text-white fw-bold">
+                    <i className="fa fa-phone me-3 text-main"></i>
+                    <a
+                      href="tel:+919652389333"
+                      className="text-white text-decoration-none hover-underline"
+                    >
+                      +91 96523 89333
+                    </a>
+                  </h5>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+
         {/* About */}
         {/* ------------------- ABOUT SECTION ------------------- */}
         <section id="about" className="py-5">
@@ -1021,10 +1100,10 @@ export default function Home({ onOpenForm }) {
                     <h5 className="text-white fw-bold">
                       <i className="fa fa-phone me-3 text-main"></i>
                       <a
-                        href="tel:+919876543210"
+                        href="tel:+919652389333"
                         className="text-white text-decoration-none hover-underline"
                       >
-                        +91 98765 43210
+                        +91 96523 89333
                       </a>
                     </h5>
                   </div>

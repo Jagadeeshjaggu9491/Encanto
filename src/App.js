@@ -14,7 +14,7 @@ export default function App () {
   }, []);
 
   return (
-    <div className="app-root bg-dark text-light">
+    <div className="app-root bg-black text-light">
       {/* <OffcanvasNav onOpenForm={() => setShowFormPopup (true)} /> */}
       <Home onOpenForm={() => setShowFormPopup (true)} />
 
