@@ -1,38 +1,492 @@
-.App {
-  text-align: center;
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css');
+
+
+:root {
+  --encanto-deep: #0b0c10;
+  /* dark background */
+  --encanto-accent: #caa34b;
+  /* warm gold accent (from brochure feel) */
+  --encanto-muted: #9b9b9b;
 }
 
-.App-logo {
-  height: 40vmin;
+.btn-main {
+  background-color: #bb6943 !important;
+  border: none !important;
+  color: white !important;
+}
+
+.text-main {
+  color: #bb6943 !important;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  /* background: linear-gradient(180deg, var(--encanto-deep) 0%, #07070a 100%); */
+  background: #000;
+  color: #f5f5f5;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+
+.app-root {
+  min-height: 100vh
+}
+
+/* Header */
+/* Header always fully transparent and fixed */
+.transparent-header-only {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Smooth transition for header changes */
+.transition-all {
+  transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Initial state: Fully transparent */
+.transparent-header {
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* After scroll: Glassy effect */
+.glassy-header {
+  background: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle drop shadow for text/logo visibility over images */
+.drop-shadow {
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+.drop-shadow-text {
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Hero slider styles (unchanged) */
+.hero-slider {
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #00000090;
+  /* background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%); */
+  z-index: 1;
+}
+
+.slide-indicators {
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-10px);
+}
+
+/* Header */
+
+.hero {
+  padding-top: 6rem;
+  padding-bottom: 4rem
+}
+
+
+.card-amenity {
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 2, 2, 0.7);
+  z-index: 1050
+}
+
+.intro-card {
+  max-width: 640px;
+  padding: 2.5rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.05)
+}
+
+
+/* small tweaks to modal when using d-block show hack */
+.modal.d-block {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background: transparent
+}
+
+/* Header Starts */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  height: 100vh;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* Header Ends */
+
+/* Highlights */
+.hover-lift {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Highlights */
+/* Floor Plans */
+/* Custom Tab Styling */
+.nav-tabs .nav-link {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  margin: 0 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tabs .nav-link.active {
+  background: #bb6943 !important;
+  /* background: var(--bs-main) !important; */
+  /* assuming you have --bs-main or use your main color */
+  color: white !important;
+  border-color: transparent;
+}
+
+/* Fade animation for cards */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ensure hover lift works */
+.hover-lift {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+
+.floorplan-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s ease;
+}
+
+.floorplan-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Image zoom on hover */
+.floorplan-img {
+  transition: transform 0.6s ease;
+}
+
+.floorplan-card:hover .floorplan-img {
+  transform: scale(1.08);
+}
+
+/* Overlay - Darker for better visibility */
+.floorplan-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 380px;
+  /* Match image height */
+  background: rgba(255, 255, 255, 0.85);
+  /* Strong white overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.floorplan-card:hover .floorplan-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Button - Dark text on white overlay */
+.floorplan-overlay .btn-main {
+  background: #000 !important;
+  color: white !important;
+  border: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.floorplan-overlay .btn-main:hover {
+  background: #333 !important;
+  transform: scale(1.05);
+}
+
+/* Mobile fallback - always show overlay/button */
+@media (hover: none) and (pointer: coarse) {
+  .floorplan-overlay {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.9);
   }
 }
 
-.App-header {
-  background-color: #282c34;
+/* Floor Plans */
+
+/* Amenities */
+.amenity-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.amenity-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Amenities */
+/* Gallery */
+.gallery-item {
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.gallery-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  transform: translateY(20px);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gallery */
+/* FAQ's */
+.accordion-button {
+  /* background: rgba(255, 255, 255, 0.05) !important; */
+  /* border: none; */
+  padding: 1.5rem 1rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.accordion-button::after {
+  color: #bb6943 !important;
+}
+
+.accordion-button:not(.collapsed) {
+  /* background: rgba(255, 255, 255, 0.1) !important; */
+  color: #bb6943 !important;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.accordion-body {
+  padding: 1.5rem;
+  line-height: 1.7;
+}
+
+.faq-button {
+  color: #bb6943 !important;
+  font-size: 1.15rem;
+  padding: 1.5rem 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.faq-button:not(.collapsed) {
+  color: #bb6943 !important;
+  background: rgba(187, 105, 67, 0.1) !important;
+  /* Subtle highlight when open */
+}
+
+.faq-button:hover {
+  color: #d68a5e !important;
+  /* Lighter shade on hover */
+  background: rgba(187, 105, 67, 0.05) !important;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* FAQ's */
+/* Contact */
+.contact-section {
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+}
+
+.contact-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('./images/Screenshot\ 2025-12-12\ 125449.png') center/cover no-repeat fixed;
+  z-index: -2;
+}
+
+.contact-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Dark overlay */
+  z-index: -1;
+}
+
+/* Responsive adjustment */
+@media (max-width: 992px) {
+  .contact-section {
+    padding: 80px 0;
+  }
+
+  .row.align-items-center {
+    flex-direction: column-reverse;
+  }
+
+  .col-lg-6 {
+    max-width: 100%;
+  }
+}
+
+/* Contact */
+/* Whatsapp */
+.whatsapp-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  width: 120px;
+  /* wider to fit text */
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #25D366, #1DA851);
+  padding: 10px;
+  text-decoration: none;
+}
+
+.whatsapp-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.whatsapp-text {
   color: white;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none !important;
+
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* Whatsapp */
