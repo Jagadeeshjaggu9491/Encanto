@@ -1,16 +1,18 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 
-export default function Form({ type = "contact", onSuccess }) {
+export default function Form({ type = "contact" }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
     message: "",
   });
+
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
+  // Validation
   function validate() {
     const e = {};
     if (!form.name) e.name = "Required";
@@ -23,16 +25,41 @@ export default function Form({ type = "contact", onSuccess }) {
     return Object.keys(e).length === 0;
   }
 
-  function handleSubmit(e) {
+  // Submit handler (CONNECTED TO PHP)
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
+
     setLoading(true);
-    setTimeout(() => {
+
+    const formData = new FormData();
+    formData.append("name", form.name);
+    formData.append("email", form.email);
+    formData.append("phone", form.phone);
+    formData.append("message", form.message);
+
+    try {
+      const res = await fetch(
+        "https://tattvarealty.co.in/backend-files/encanto/contact-tattva.php", // 🔥 PHP file
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.status === "success") {
+        window.location.href = "/thank-you"; // ✅ redirect
+      } else {
+        console.error("Submission failed:", data.message);
+        setLoading(false);
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
       setLoading(false);
-      alert("Form submitted (demo)");
-      onSuccess && onSuccess();
-    }, 900);
-  }
+    }
+  };
 
   return (
     <motion.form
@@ -40,8 +67,9 @@ export default function Form({ type = "contact", onSuccess }) {
       animate={{ opacity: 1, y: 0 }}
       onSubmit={handleSubmit}
     >
+      {/* Name */}
       <div className="mb-3">
-        <label className="form-label">Full name</label>
+        <label className="form-label">Full Name</label>
         <input
           className={`form-control bg-transparent text-light ${
             errors.name ? "is-invalid" : ""
@@ -52,6 +80,7 @@ export default function Form({ type = "contact", onSuccess }) {
         <div className="invalid-feedback">{errors.name}</div>
       </div>
 
+      {/* Email + Phone */}
       <div className="row">
         <div className="col-md-6 mb-3">
           <label className="form-label">Email</label>
@@ -64,6 +93,7 @@ export default function Form({ type = "contact", onSuccess }) {
           />
           <div className="invalid-feedback">{errors.email}</div>
         </div>
+
         <div className="col-md-6 mb-3">
           <label className="form-label">Phone</label>
           <input
@@ -77,32 +107,36 @@ export default function Form({ type = "contact", onSuccess }) {
         </div>
       </div>
 
+      {/* Message */}
       <div className="mb-3">
         <label className="form-label">Message</label>
         <textarea
+          rows={4}
           className={`form-control bg-transparent text-light ${
             errors.message ? "is-invalid" : ""
           }`}
-          rows={4}
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-        ></textarea>
+        />
         <div className="invalid-feedback">{errors.message}</div>
       </div>
 
+      {/* Buttons */}
       <div className="d-flex justify-content-end">
         <button
-          className="btn btn-outline-light me-2"
           type="button"
-          onClick={() => {
-            setForm({ name: "", email: "", phone: "", message: "" });
-          }}
+          className="btn btn-outline-light me-2"
+          onClick={() =>
+            setForm({ name: "", email: "", phone: "", message: "" })
+          }
+          disabled={loading}
         >
           Reset
         </button>
+
         <button className="btn btn-main" type="submit" disabled={loading}>
           {loading
-            ? "Sending..."
+            ? "Sending message..."
             : type === "popup"
             ? "Send Enquiry"
             : "Send Message"}

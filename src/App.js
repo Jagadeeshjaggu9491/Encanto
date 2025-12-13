@@ -1,58 +1,77 @@
-import React, {useState, useEffect} from 'react';
-import Home from './pages/Home';
-import OffcanvasNav from './components/OffcanvasNav';
-import IntroPopup from './components/IntroPopup';
-import Form from './components/Form';
+import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-export default function App () {
-  const [showFormPopup, setShowFormPopup] = useState (false);
-  const [introShown, setIntroShown] = useState (false);
+import Home from "./pages/Home";
+import ThankYou from "./pages/ThankYou";
+import IntroPopup from "./components/IntroPopup";
+import Form from "./components/Form";
 
-  useEffect (() => {
-    // show intro on first mount
-    setTimeout (() => setIntroShown (true), 700);
+export default function App() {
+  const [showFormPopup, setShowFormPopup] = useState(false);
+  const [introShown, setIntroShown] = useState(false);
+
+  useEffect(() => {
+    setTimeout(() => setIntroShown(true), 700);
   }, []);
 
   return (
-    <div className="app-root bg-black text-light">
-      {/* <OffcanvasNav onOpenForm={() => setShowFormPopup (true)} /> */}
-      <Home onOpenForm={() => setShowFormPopup (true)} />
+    <BrowserRouter>
+      <div className="app-root bg-black text-light">
 
-      {/* Intro popup - shows once on load */}
-      <IntroPopup
-        show={introShown}
-        onClose={() => setIntroShown (false)}
-        onOpenForm={() => {
-          setShowFormPopup (true);
-          setIntroShown (false);
-        }}
-      />
+        <Routes>
+          {/* HOME PAGE */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Home onOpenForm={() => setShowFormPopup(true)} />
 
-      {/* Form popup - reusable form component used as modal */}
-      {/* Form Popup */}
-      <div
-        className={`modal fade ${showFormPopup ? 'show d-block' : ''}`}
-        tabIndex={-1}
-        style={{background: 'rgba(0,0,0,0.6)'}}
-      >
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content bg-dark border-0 p-4">
-            <div className="modal-header border-0">
-              <h5 className="modal-title text-white">Enquire Now</h5>
-              <button
-                type="button"
-                className="btn-close btn-close-white"
-                onClick={() => setShowFormPopup (false)}
-              />
-            </div>
+                {/* Intro popup */}
+                <IntroPopup
+                  show={introShown}
+                  onClose={() => setIntroShown(false)}
+                  onOpenForm={() => {
+                    setShowFormPopup(true);
+                    setIntroShown(false);
+                  }}
+                />
 
-            <div className="modal-body">
-              <Form type="popup" onSuccess={() => setShowFormPopup (false)} />
-            </div>
-          </div>
-        </div>
+                {/* Form Modal */}
+                {showFormPopup && (
+                  <div
+                    className="modal fade show d-block"
+                    tabIndex={-1}
+                    style={{ background: "rgba(0,0,0,0.6)" }}
+                  >
+                    <div className="modal-dialog modal-dialog-centered">
+                      <div className="modal-content bg-dark border-0 p-4">
+                        <div className="modal-header border-0">
+                          <h5 className="modal-title text-white">
+                            Enquire Now
+                          </h5>
+                          <button
+                            type="button"
+                            className="btn-close btn-close-white"
+                            onClick={() => setShowFormPopup(false)}
+                          />
+                        </div>
+
+                        <div className="modal-body">
+                          <Form type="popup" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            }
+          />
+
+          {/* THANK YOU PAGE */}
+          <Route path="/thank-you" element={<ThankYou />} />
+        </Routes>
+
       </div>
-
-    </div>
+    </BrowserRouter>
   );
 }

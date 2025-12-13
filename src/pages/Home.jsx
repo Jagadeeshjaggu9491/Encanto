@@ -242,14 +242,14 @@ export default function Home({ onOpenForm }) {
         }`}
         style={{ zIndex: 1030 }}
       >
-        <nav className="container py-3 d-flex justify-content-between align-items-center">
+        <nav className="container py-2 d-flex justify-content-between align-items-center">
           {/* Logo */}
           <a href="/" className="d-flex align-items-center">
             <img
               src={Logo}
               alt="Encanto Logo"
               className="img-fluid drop-shadow"
-              style={{ width: "120px" }}
+              style={{ width: "160px" }}
             />
           </a>
 
@@ -375,13 +375,13 @@ export default function Home({ onOpenForm }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
               >
-                <h1 className="display-2 fw-bold mb-4 drop-shadow-text text-main">
-                  LIVE THE HIGH
+                <h1 className="display-5 fw-bold mb-4 drop-shadow-text text-main">
+                  Encanto by Lansum & MK Realty – Ultra Luxury Apartments in Hyderabad
                 </h1>
-                <p className="lead mb-4 drop-shadow-text">
+                {/* <p className="lead mb-4 drop-shadow-text">
                   Bold lines. Sharp edges. Unmistakably iconic — Encanto at the
                   city's power corridor.
-                </p>
+                </p> */}
 
                 <div className="mt-5">
                   <button
@@ -526,7 +526,7 @@ export default function Home({ onOpenForm }) {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className="fw-bold display-6 mb-3 text-main"
                 >
-                  LIVE THE HIGH
+                  Premium 3 & 4 BHK Homes in Puppalaguda, Financial District
                 </motion.h2>
 
                 {/* Subtext */}
@@ -730,7 +730,7 @@ export default function Home({ onOpenForm }) {
               className="text-center mb-5"
             >
               <h3 className="display-5 fw-bold mb-3">
-                Landscaping & Amenities
+                World-Class Amenities at Encanto Hyderabad
               </h3>
               <p className="lead">
                 Indulge in world-class facilities designed for elevated living
