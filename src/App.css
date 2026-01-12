@@ -20,7 +20,9 @@
   color: #bb6943 !important;
 }
 
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
 }
 
@@ -88,6 +90,15 @@ body {
   background-size: cover;
   background-position: center;
 }
+
+.seo-hidden-img {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 
 .hero-overlay {
   position: absolute;

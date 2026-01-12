@@ -71,7 +71,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 1,
       category: "AC",
-      title: "AC Tower - Type A1",
+      title: "Encanto Puppalaguda luxury homes with world-class amenities in Hyderabad",
       area: "1,850 sqft",
       bedrooms: 3,
       bathrooms: 3,
@@ -80,7 +80,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 2,
       category: "AC",
-      title: "AC Tower - Type A2",
+      title: "Encanto by Lansum MK Realty contemporary apartment design in Hyderabad",
       area: "2,100 sqft",
       bedrooms: 3,
       bathrooms: 4,
@@ -89,7 +89,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 3,
       category: "AC",
-      title: "AC Tower - Type A3",
+      title: "Encanto Hyderabad high-rise luxury living near ORR and Financial District",
       area: "2,300 sqft",
       bedrooms: 4,
       bathrooms: 4,
@@ -98,7 +98,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 4,
       category: "AC",
-      title: "AC Tower - Type A4", // Changed to A4 or another variant
+      title: "Encanto Puppalaguda ultra-luxury residential project by Lansum MK Realty", // Changed to A4 or another variant
       area: "2,300 sqft",
       bedrooms: 4,
       bathrooms: 4,
@@ -107,7 +107,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 5,
       category: "AC",
-      title: "AC Tower - Type A5", // A5 variant
+      title: "Encanto by Lansum & MK Realty premium clubhouse and lifestyle amenities", // A5 variant
       area: "2,300 sqft",
       bedrooms: 4,
       bathrooms: 4,
@@ -116,7 +116,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 6,
       category: "B",
-      title: "B Tower - Type B1",
+      title: "Encanto Hyderabad skyline view luxury apartments near Financial District",
       area: "1,450 sqft",
       bedrooms: 2,
       bathrooms: 2,
@@ -125,7 +125,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 7,
       category: "B",
-      title: "B Tower - Type B2",
+      title: "Luxury 3 and 4 BHK apartments at Encanto Puppalaguda Hyderabad",
       area: "1,600 sqft",
       bedrooms: 2,
       bathrooms: 3,
@@ -134,7 +134,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 8,
       category: "B",
-      title: "B Tower - Type B3",
+      title: "Encanto by Lansum MK Realty modern luxury residences in Puppalaguda Hyderabad",
       area: "1,800 sqft",
       bedrooms: 3,
       bathrooms: 3,
@@ -143,7 +143,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 9,
       category: "B",
-      title: "B Tower - Type B4", // B4 variant
+      title: "Encanto Hyderabad premium high-rise apartments near ORR by Lansum MK Realty", // B4 variant
       area: "1,800 sqft",
       bedrooms: 3,
       bathrooms: 3,
@@ -152,7 +152,7 @@ export default function Home({ onOpenForm }) {
     {
       id: 10,
       category: "B",
-      title: "B Tower - Type B5", // B5 variant
+      title: "Encanto by Lansum & MK Realty luxury apartments in Puppalaguda Financial District Hyderabad", // B5 variant
       area: "1,800 sqft",
       bedrooms: 3,
       bathrooms: 3,
@@ -172,19 +172,56 @@ export default function Home({ onOpenForm }) {
 
   //   Gallery
   const galleryImages = [
-    { src: Gallery1, caption: "Iconic Tower Exterior" },
-    { src: Gallery2, caption: "Modern Facade at Dusk" },
-    { src: Gallery3, caption: "Luxurious Living Room" },
-    { src: Gallery4, caption: "Master Bedroom Suite" },
-    { src: Gallery5, caption: "Rooftop Infinity Pool" },
-    { src: Gallery6, caption: "Elegant Clubhouse" },
-    { src: Gallery7, caption: "State-of-the-Art Gym" },
-    { src: Gallery8, caption: "Biophilic Terrace Garden" },
-    { src: Gallery9, caption: "Grand Lobby Entrance" },
-    { src: Gallery10, caption: "Exclusive Sky Lounge" },
-    { src: Gallery11, caption: "Wellness Spa Retreat" },
-    { src: Gallery12, caption: "Lush Landscaped Terrace" },
+    {
+      src: Gallery1,
+      caption: "Encanto by Lansum & MK Realty iconic tower exterior in Puppalaguda Hyderabad"
+    },
+    {
+      src: Gallery2,
+      caption: "Encanto by Lansum & MK Realty modern luxury apartment facade in Puppalaguda"
+    },
+    {
+      src: Gallery3,
+      caption: "Encanto by Lansum & MK Realty luxury living room in Puppalaguda apartments"
+    },
+    {
+      src: Gallery4,
+      caption: "Encanto by Lansum & MK Realty master bedroom in luxury apartments Puppalaguda"
+    },
+    {
+      src: Gallery5,
+      caption: "Encanto by Lansum & MK Realty rooftop infinity pool luxury apartments Hyderabad"
+    },
+    {
+      src: Gallery6,
+      caption: "Encanto by Lansum & MK Realty premium clubhouse amenities in Puppalaguda"
+    },
+    {
+      src: Gallery7,
+      caption: "Encanto by Lansum & MK Realty state-of-the-art gym in luxury apartments Hyderabad"
+    },
+    {
+      src: Gallery8,
+      caption: "Encanto by Lansum & MK Realty biophilic terrace gardens in Puppalaguda"
+    },
+    {
+      src: Gallery9,
+      caption: "Encanto by Lansum & MK Realty grand lobby entrance luxury apartments Hyderabad"
+    },
+    {
+      src: Gallery10,
+      caption: "Encanto by Lansum & MK Realty exclusive sky lounge luxury living Hyderabad"
+    },
+    {
+      src: Gallery11,
+      caption: "Encanto by Lansum & MK Realty wellness spa in luxury apartments Puppalaguda"
+    },
+    {
+      src: Gallery12,
+      caption: "Encanto by Lansum & MK Realty landscaped terrace in luxury apartments Hyderabad"
+    }
   ];
+
 
   //  FAQ's
   const faqs = [
@@ -237,9 +274,8 @@ export default function Home({ onOpenForm }) {
     <>
       {/* ==================== HEADER - Transparent → Glassy on Scroll ==================== */}
       <header
-        className={`fixed-top transition-all ${
-          isScrolled ? "glassy-header" : "transparent-header"
-        }`}
+        className={`fixed-top transition-all ${isScrolled ? "glassy-header" : "transparent-header"
+          }`}
         style={{ zIndex: 1030 }}
       >
         <nav className="container py-2 d-flex justify-content-between align-items-center">
@@ -247,7 +283,7 @@ export default function Home({ onOpenForm }) {
           <a href="/" className="d-flex align-items-center">
             <img
               src={Logo}
-              alt="Encanto Logo"
+              alt="Encanto by Lansum & MK Realty luxury apartments in Puppalaguda Financial District Hyderabad"
               className="img-fluid drop-shadow"
               style={{ width: "160px" }}
             />
@@ -355,21 +391,32 @@ export default function Home({ onOpenForm }) {
         {heroImages.map((img, index) => (
           <div
             key={index}
-            className="hero-slide"
+            className="hero-slide position-absolute top-0 start-0 w-100 h-100"
             style={{
               backgroundImage: `url(${img})`,
               opacity: currentSlide === index ? 1 : 0,
               transition: "opacity 1.5s ease-in-out",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
             }}
-          />
+          >
+            {/* ✅ SEO Image (Invisible but indexable) */}
+            <img
+              src={img}
+              alt="Encanto by Lansum & MK Realty luxury apartments in Puppalaguda Financial District Hyderabad"
+              loading="eager"
+              className="seo-hidden-img"
+            />
+          </div>
         ))}
+
 
         <div className="hero-overlay"></div>
 
         {/* Content */}
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="row align-items-center">
-            <div className="col-lg-6 text-white">
+            <div className="col-lg-7 text-white">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -397,7 +444,7 @@ export default function Home({ onOpenForm }) {
               </motion.div>
             </div>
 
-            <div className="col-lg-6 d-none d-lg-block">
+            <div className="col-lg-5 d-none d-lg-block">
               <motion.div
                 className="bg-dark bg-opacity-75 p-5 rounded-4 shadow-lg"
                 initial={{ opacity: 0, y: 40 }}
@@ -507,7 +554,7 @@ export default function Home({ onOpenForm }) {
               >
                 <img
                   src={AboutImg}
-                  alt="Encanto About"
+                  alt="Encanto by Lansum & MK Realty luxury apartments in Puppalaguda Hyderabad"
                   className="img-fluid rounded-4 shadow-lg"
                 />
               </motion.div>
@@ -534,7 +581,7 @@ export default function Home({ onOpenForm }) {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.15 }}
-                  className="lead mb-4"
+                  className=" mb-4"
                 >
                   Bold lines. Sharp edges. Unmistakably iconic — Encanto stands
                   tall at the city’s power corridor, where movement meets
@@ -597,9 +644,8 @@ export default function Home({ onOpenForm }) {
           <div className="container">
             <div className="text-center mb-5">
               <h2 className="display-5 fw-bold mb-3">Project Highlights</h2>
-              <p className="lead">
-                Experience elevated living with unparalleled design and
-                amenities
+              <p className="">
+                Discover the key highlights of Encanto by Lansum & MK Realty, a premium residential development in Puppalaguda, Hyderabad, offering thoughtfully designed luxury apartments with world-class amenities, superior architecture, and excellent connectivity to the Financial District and ORR.
               </p>
             </div>
 
@@ -655,8 +701,8 @@ export default function Home({ onOpenForm }) {
           <div className="container">
             <div className="text-center mb-5">
               <h2 className="display-5 fw-bold mb-3">Floor Plans</h2>
-              <p className="lead">
-                Explore luxurious residences in AC Tower and B Tower
+              <p className="">
+                Encanto by Lansum & MK Realty offers thoughtfully designed 3 and 4 BHK luxury apartment floor plans in Puppalaguda, Hyderabad. Each layout crafted to maximize space, ventilation, and privacy, making Encanto one of the most spacious premium residential projects near the Financial District.
               </p>
             </div>
 
@@ -665,9 +711,8 @@ export default function Home({ onOpenForm }) {
               {["All", "Tower AC", "Tower B"].map((tab) => (
                 <li className="nav-item" key={tab}>
                   <button
-                    className={`nav-link text-white fw-bold px-5 py-3 rounded-pill ${
-                      activeTab === tab ? "active" : ""
-                    }`}
+                    className={`nav-link text-white fw-bold px-5 py-3 rounded-pill ${activeTab === tab ? "active" : ""
+                      }`}
                     onClick={() => setActiveTab(tab)}
                   >
                     {tab}
@@ -732,8 +777,8 @@ export default function Home({ onOpenForm }) {
               <h3 className="display-5 fw-bold mb-3">
                 World-Class Amenities at Encanto Hyderabad
               </h3>
-              <p className="lead">
-                Indulge in world-class facilities designed for elevated living
+              <p className="">
+                Encanto offers a curated collection of lifestyle amenities designed to enhance comfort, wellness, and recreation, making it one of the most sought-after luxury apartment projects in Puppalaguda, Hyderabad.
               </p>
             </motion.div>
 
@@ -854,8 +899,8 @@ export default function Home({ onOpenForm }) {
               className="text-center mb-5"
             >
               <h3 className="display-5 fw-bold mb-3">Gallery</h3>
-              <p className="lead">
-                Experience the elegance and luxury of Encanto
+              <p className="">
+                The project gallery of Encanto by Lansum & MK Realty showcases the architectural excellence, luxury interiors, landscaped terraces, world-class amenities offered at this premium residential development in Puppalaguda, Hyderabad.
               </p>
             </motion.div>
 
@@ -921,7 +966,7 @@ export default function Home({ onOpenForm }) {
               <h3 className="display-5 fw-bold mb-3">
                 Frequently Asked Questions
               </h3>
-              <p className="lead">Everything you need to know about Encanto</p>
+              <p className="">Find answers to common questions about Encanto by Lansum & MK Realty, including project location, apartment configurations, amenities, possession timelines, and investment potential in Puppalaguda, Hyderabad.</p>
             </motion.div>
 
             {/* Centered Accordion - col-lg-8 */}
@@ -994,15 +1039,15 @@ export default function Home({ onOpenForm }) {
               className="text-center mb-5 text-white"
             >
               <h3 className="display-5 fw-bold mb-3">Get in Touch</h3>
-              <p className="lead">
-                Begin your journey to elevated living at Encanto
+              <p className="">
+                Connect with our sales team to explore premium 3 & 4 BHK luxury apartments at Encanto in Puppalaguda, Hyderabad. Enquire today for floor plans, pricing details, and a personalized site visit.
               </p>
             </motion.div>
 
             <div className="row align-items-center g-5">
               {/* Left Side - Image + Points */}
               <motion.div
-                className="col-lg-6"
+                className="col-lg-7"
                 initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -1010,7 +1055,7 @@ export default function Home({ onOpenForm }) {
               >
                 <motion.img
                   src={ContactImage}
-                  alt="Encanto Luxury Residences"
+                  alt="Encanto Hyderabad luxury residential project"
                   className="img-fluid rounded-4 shadow-lg mb-5"
                   style={{
                     maxHeight: "600px",
@@ -1068,7 +1113,7 @@ export default function Home({ onOpenForm }) {
 
               {/* Right Side - Form Card */}
               <motion.div
-                className="col-lg-6"
+                className="col-lg-5"
                 initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -1121,7 +1166,7 @@ export default function Home({ onOpenForm }) {
           <div className="text-center mb-4">
             <img
               src={Logo}
-              alt="Encanto Logo"
+              alt="Encanto by Lansum & MK Realty logo"
               className="img-fluid"
               style={{ width: "140px" }}
             />

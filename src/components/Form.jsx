@@ -139,7 +139,7 @@ export default function Form({ type = "contact" }) {
             ? "Sending message..."
             : type === "popup"
             ? "Send Enquiry"
-            : "Send Message"}
+            : "Book Site Visit"}
         </button>
       </div>
     </motion.form>
